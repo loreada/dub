@@ -1,0 +1,60 @@
+[package]
+name = "dub"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Dub: the core of Xbox Game Bar without the bloat - window capture, clip recording, audio control"
+license = "MIT"
+repository = "https://github.com/loreada/dub"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+windows-numerics = "0.3"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_Security",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Performance",
+    "Win32_System_Variant",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Console",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_MediaFoundation",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Graphics_DirectX",
+    "Graphics_Capture",
+    "Graphics_DirectX_Direct3D11",
+] }
+
+[dev-dependencies]
+# The fake sound device in the tests is made with `#[implement]`, which needs it by name.
+windows-core = "0.62"
+
+[lints.clippy]
+too_many_arguments = "allow"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
